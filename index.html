@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mission : « On sort ce week-end ? » 💬</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #e5ddd5;
+      background-image: radial-gradient(#cfc6bc 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    /* Fons de xat WhatsApp */
+    .wa-chat-wallpaper {
+      background-color: #efeae2;
+      background-image: radial-gradient(#d5cfc7 1.1px, transparent 1.1px);
+      background-size: 18px 18px;
+    }
+
+    /* Barra de desplaçament personalitzada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(7, 94, 84, 0.3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(7, 94, 84, 0.5);
+    }
+
+    /* Animació suau per als missatges nous */
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-animate {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-800 pb-10">
+
+  <!-- Contenidor Principal -->
+  <div class="max-w-5xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+
+    <!-- Capçalera estil WhatsApp -->
+    <header class="bg-[#075e54] text-white rounded-t-2xl shadow-lg p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25d366] text-[#075e54] flex items-center justify-center text-2xl sm:text-3xl font-extrabold shadow-inner shrink-0">
+          🔥
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="bg-[#128c7e] text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full">Français • 1r Batxillerat</span>
+            <span class="text-xs text-[#b7ded9] font-medium">Groupe « La Team 🔥 »</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-1">Mission : « On sort ce week-end ? » 💬</h1>
+        </div>
+      </div>
+
+      <!-- Indicador d'autodesat -->
+      <div class="flex items-center gap-2 self-start sm:self-center bg-[#128c7e]/70 border border-white/15 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-sm">
+        <span id="save-dot" class="w-2.5 h-2.5 rounded-full bg-[#25d366]"></span>
+        <span id="save-status">Autodesat activat ✓</span>
+      </div>
+    </header>
+
+    <!-- Banner d'avís permanent per a l'entrega individual al Google Classroom -->
+    <div class="bg-amber-100 border-b border-amber-200 text-amber-900 px-4 sm:px-6 py-3 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+      <span class="text-base shrink-0">📢</span>
+      <p>
+        <strong>IMPORTANT :</strong> Cada alumne treballa de manera <strong>individual</strong> i ha de <strong>descarregar o copiar els seus resultats per penjar-los al Google Classroom</strong> un cop acabades les activitats.
+      </p>
+    </div>
+
+    <!-- Barra de Navegació per 5 Pestanyes -->
+    <nav class="bg-[#128c7e] text-white flex overflow-x-auto shadow-md sticky top-0 z-30" aria-label="Seccions de l'activitat">
+      <button type="button" data-tab="tab-1" class="tab-btn active flex-1 min-w-[185px] py-3.5 px-3 text-xs sm:text-sm font-bold text-center border-b-4 border-[#25d366] bg-[#075e54]/40 transition-all hover:bg-[#075e54]/30">
+        📌 1. Instruccions / Mode d'emploi
+      </button>
+      <button type="button" data-tab="tab-2" class="tab-btn flex-1 min-w-[175px] py-3.5 px-3 text-xs sm:text-sm font-bold text-center border-b-4 border-transparent text-white/85 transition-all hover:bg-[#075e54]/30 hover:text-white">
+        💬 2. Le Chat & Boîte à outils
+      </button>
+      <button type="button" data-tab="tab-3a" class="tab-btn flex-1 min-w-[175px] py-3.5 px-3 text-xs sm:text-sm font-bold text-center border-b-4 border-transparent text-white/85 transition-all hover:bg-[#075e54]/30 hover:text-white">
+        📝 3A. Fitxa: Coumba & Joel
+      </button>
+      <button type="button" data-tab="tab-3b" class="tab-btn flex-1 min-w-[145px] py-3.5 px-3 text-xs sm:text-sm font-bold text-center border-b-4 border-transparent text-white/85 transition-all hover:bg-[#075e54]/30 hover:text-white">
+        📝 3B. Fitxa: Albert
+      </button>
+      <button type="button" data-tab="tab-4" class="tab-btn flex-1 min-w-[185px] py-3.5 px-3 text-xs sm:text-sm font-bold text-center border-b-4 border-transparent text-white/85 transition-all hover:bg-[#075e54]/30 hover:text-white">
+        🔥 4. Missió Final: Notre Groupe
+      </button>
+    </nav>
+
+    <!-- Cos Principal -->
+    <main class="bg-white rounded-b-2xl shadow-xl overflow-hidden">
+
+      <!-- ===================================================================== -->
+      <!-- PESTANYA 1: INSTRUCCIONS BILINGÜES / MODE D'EMPLOI                    -->
+      <!-- ===================================================================== -->
+      <section id="tab-1" class="tab-panel p-4 sm:p-8">
+        <div class="mb-6">
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#075e54] flex items-center gap-2">
+            📌 Com funciona aquesta activitat? / Mode d'emploi
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1">
+            Llegeix les instruccions en català i francès per saber com treballar i com entregar la teva feina.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+          <!-- Targeta Català -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 shadow-2xs">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#075e54] flex items-center gap-2 mb-3">
+              🇨🇦 Passos a seguir (Català)
+            </h3>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-800">
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>1️⃣ Llegeix el xat (Pestanya 2) :</strong> Entra a <em>« Le Chat & Boîte à outils »</em>, llegeix la conversa del grup <em>La Team 🔥</em> i consulta el vocabulari juvenil.
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>2️⃣ Fes la teva fitxa individual (Pestanya 3A o 3B) :</strong><br>
+                • <strong>Coumba i Joel :</strong> Entreu a la pestanya <em>3A</em> i seleccioneu el vostre nom al desplegable.<br>
+                • <strong>Albert :</strong> Entra a la pestanya <em>3B</em>.
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>3️⃣ Escriu la Missió Final (Pestanya 4) :</strong> Redacta la conversa de diumenge seguint el teu rol (mínim 2 missatges per persona).
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>4️⃣ Entrega al Google Classroom :</strong> Fes clic als botons <strong>« Descarrega (.txt) »</strong> o <strong>« Copia per al Classroom »</strong> i penja el teu treball a la tasca del Classroom!
+              </li>
+            </ul>
+          </div>
+
+          <!-- Targeta Francès -->
+          <div class="bg-[#dcf8c6]/45 border border-[#25d366]/50 rounded-2xl p-5 shadow-2xs">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#075e54] flex items-center gap-2 mb-3">
+              🇫🇷 Étapes à suivre (Français)
+            </h3>
+            <ul class="space-y-3 text-xs sm:text-sm text-slate-800">
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>1️⃣ Lis le chat (Onglet 2) :</strong> Va dans <em>« Le Chat & Boîte à outils »</em>, lis la discussion de <em>La Team 🔥</em> et découvre le langage des ados.
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>2️⃣ Fais ta fiche individuelle (Onglet 3A ou 3B) :</strong><br>
+                • <strong>Coumba et Joel :</strong> Allez dans l'onglet <em>3A</em> et choisissez votre prénom.<br>
+                • <strong>Albert :</strong> Va dans l'onglet <em>3B</em>.
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>3️⃣ Écris la Mission Finale (Onglet 4) :</strong> Rédige la conversation de dimanche en respectant ton rôle (minimum 2 messages par personne).
+              </li>
+              <li class="bg-white p-3.5 rounded-xl border border-slate-200/80 shadow-2xs">
+                <strong>4️⃣ Rends ton travail sur Classroom :</strong> Clique sur <strong>« Descarrega (.txt) »</strong> ou <strong>« Copia per al Classroom »</strong> et dépose ton travail sur Google Classroom !
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Caixa informativa d'entrega -->
+        <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div class="text-blue-950">
+            <h4 class="font-extrabold text-sm sm:text-base flex items-center gap-1.5">
+              📤 Com entrego la meva feina al Google Classroom?
+            </h4>
+            <p class="text-xs sm:text-sm text-blue-900 mt-1 leading-relaxed">
+              Tot el que escrius aquí <strong>es desa automàticament</strong> al teu navegador. Quan acabis la teva fitxa (Pestanya 3A/3B) i la Missió Final (Pestanya 4), fes servir els botons de <strong>Descarregar (.txt)</strong> o <strong>Copiar</strong> per adjuntar-ho al teu document del Classroom i clica <strong>« Entregar »</strong>.
+            </p>
+          </div>
+          <button type="button" onclick="goToTab('tab-2')" class="bg-[#075e54] hover:bg-[#128c7e] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors shrink-0">
+            Commençons ! / Comencem! ➤
+          </button>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PESTANYA 2: BLOC 1 — LE CHAT & BOÎTE À OUTILS                         -->
+      <!-- ===================================================================== -->
+      <section id="tab-2" class="tab-panel hidden p-4 sm:p-8">
+        <div class="bg-[#dcf8c6]/60 border-l-4 border-[#075e54] rounded-xl p-4 mb-6">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#075e54] flex items-center gap-2">
+            💬 Mission : On sort ce week-end ? & Boîte à outils
+          </h2>
+          <p class="text-sm text-slate-700 mt-1">
+            Llegeix atentament la conversa de WhatsApp entre la <strong>Coumba</strong>, en <strong>Joel</strong> i l'<strong>Albert</strong>. Consulta la <strong>Boîte à outils 🗣️</strong> per entendre totes les expressions juvenils.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Columna Esquerra: Xat WhatsApp -->
+          <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-slate-200 shadow-md">
+            <div class="bg-[#075e54] text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🔥</span>
+                <div>
+                  <h3 class="font-bold text-sm sm:text-base leading-tight">Groupe WhatsApp « La Team 🔥 »</h3>
+                  <p class="text-[11px] text-[#b7ded9]">Coumba, Joel, Albert</p>
+                </div>
+              </div>
+              <span class="text-[11px] bg-[#25d366] text-[#075e54] font-extrabold px-2.5 py-0.5 rounded-full">En ligne</span>
+            </div>
+
+            <div class="wa-chat-wallpaper p-4 sm:p-5 space-y-3.5">
+              <!-- Contexte -->
+              <div class="bg-white/95 backdrop-blur-xs border border-slate-200/80 rounded-xl p-3 text-xs sm:text-sm text-slate-700 shadow-2xs text-center">
+                <strong>Contexte :</strong> C'est vendredi après-midi. Coumba, Joel et Albert discutent sur leur groupe WhatsApp « La Team 🔥 » pour organiser leur week-end.
+              </div>
+
+              <!-- Coumba (16:15) -->
+              <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-2xs max-w-[90%] border-l-4 border-rose-500">
+                <div class="flex justify-between items-baseline gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-rose-600">Coumba</span>
+                  <span class="text-[11px] text-slate-400 font-medium">16:15</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                  Coucou <span class="bg-amber-100 px-1 rounded font-semibold">les gars</span> ! Vous faites quoi ce week-end ? Moi, j’ai rien de prévu et je m'ennuie déjà... 😩
+                </p>
+              </div>
+
+              <!-- Joel (16:17) -->
+              <div class="bg-[#dcf8c6] rounded-2xl rounded-tr-none p-3.5 shadow-2xs max-w-[90%] ml-auto border-r-4 border-blue-600">
+                <div class="flex justify-between items-baseline gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-blue-700">Joel</span>
+                  <span class="text-[11px] text-slate-500 font-medium">16:17 ✓✓</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                  Salut ! Franchement, <span class="bg-white/80 px-1 rounded font-semibold">j’ai trop la flemme</span> de sortir ce soir, <span class="bg-white/80 px-1 rounded font-semibold">je suis crevé</span> après le contrôle de maths. Par contre, <span class="bg-white/80 px-1 rounded font-semibold">demain aprem</span>, <span class="bg-white/80 px-1 rounded font-semibold">ça me dit bien</span> de faire <span class="bg-white/80 px-1 rounded font-semibold">un truc</span> !
+                </p>
+              </div>
+
+              <!-- Albert (16:18) -->
+              <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-2xs max-w-[90%] border-l-4 border-amber-500">
+                <div class="flex justify-between items-baseline gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-amber-600">Albert</span>
+                  <span class="text-[11px] text-slate-400 font-medium">16:18</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                  Moi aussi ! Je suis libre demain. On va au centre-ville ? 🏙️
+                </p>
+              </div>
+
+              <!-- Coumba (16:20) -->
+              <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-2xs max-w-[90%] border-l-4 border-rose-500">
+                <div class="flex justify-between items-baseline gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-rose-600">Coumba</span>
+                  <span class="text-[11px] text-slate-400 font-medium">16:20</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                  <span class="bg-amber-100 px-1 rounded font-semibold">Grave !</span> On peut <span class="bg-amber-100 px-1 rounded font-semibold">se balader</span> et manger un burger. Et après, on va au ciné ? Le nouveau film d'action <span class="bg-amber-100 px-1 rounded font-semibold">est ouf</span> ! 🎬
+                </p>
+              </div>
+
+              <!-- Joel (16:22) -->
+              <div class="bg-[#dcf8c6] rounded-2xl rounded-tr-none p-3.5 shadow-2xs max-w-[90%] ml-auto border-r-4 border-blue-600">
+                <div class="flex justify-between items-baseline gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-blue-700">Joel</span>
+                  <span class="text-[11px] text-slate-500 font-medium">16:22 ✓✓</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                  <span class="bg-white/80 px-1 rounded font-semibold">Carrément !</span> Je <span class="bg-white/80 px-1 rounded font-semibold">kiffe</span> cet acteur. On se retrouve à quelle heure ? 14h devant la gare ?
+                </p>
+              </div>
+
+              <!-- Albert (16:23) -->
+              <div class="bg-white rounded-2xl rounded-tl-none p-3.5 shadow-2xs max-w-[90%] border-l-4 border-amber-500">
+                <div class="flex justify-between items-baseline gap-2 mb-1">
+                  <span class="text-xs font-extrabold text-amber-600">Albert</span>
+                  <span class="text-[11px] text-slate-400 font-medium">16:23</span>
+                </div>
+                <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">
+                  Super ! À demain 14h devant la gare. 👍
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Dreta: Boîte à outils -->
+          <div class="lg:col-span-5 bg-amber-50/90 border border-amber-200 rounded-2xl p-5 shadow-2xs">
+            <div class="flex items-center gap-2 mb-3 pb-2 border-b border-amber-200">
+              <span class="text-2xl">🗣️</span>
+              <h3 class="text-lg font-extrabold text-amber-900">Boîte à outils : Le langage des ados</h3>
+            </div>
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Les gars :</strong> Els nois / col·legues <em>(s'utilitza tant per a nois com per a grups mixtos)</em>.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Avoir la flemme (de + infinitiu) :</strong> Tenir mandra. <br><span class="text-slate-500 italic">(Ex: J'ai la flemme de faire mes devoirs).</span>
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Être crevé(e) :</strong> Estar rebentat/da, molt cansat/da.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Demain aprem (après-midi) :</strong> Demà a la tarda.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Ça me dit bien :</strong> Em ve de gust / Em sembla bé.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Un truc :</strong> Una cosa / un pla.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Grave ! / Carrément ! :</strong> Totalment! / I tant! <em>(Per mostrar acord amb entusiasme)</em>.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Se balader :</strong> Passejar, donar una volta.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">C'est ouf (verlan de fou) :</strong> És brutal / increïble.
+              </li>
+              <li class="bg-white p-2.5 rounded-xl border border-amber-100 shadow-2xs">
+                <strong class="text-[#075e54]">Kiffer :</strong> Encantar, agradar molt. <br><span class="text-slate-500 italic">(Ex: Je kiffe la musique).</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PESTANYA 3A: FITXA COUMBA & JOEL (BLOC 2)                             -->
+      <!-- ===================================================================== -->
+      <section id="tab-3a" class="tab-panel hidden p-4 sm:p-8">
+        <div class="bg-[#dcf8c6]/60 border-l-4 border-[#075e54] rounded-xl p-4 mb-6">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#075e54]">
+            📝 Activités de compréhension — Coumba & Joel
+          </h2>
+          <p class="text-sm text-slate-700 mt-1">
+            👤 <strong>Treball individual :</strong> Selecciona el teu nom al desplegable, completa els exercicis i descarrega o copia les teves respostes per penjar-les al Google Classroom.
+          </p>
+        </div>
+
+        <!-- Selector d'alumne -->
+        <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-50 border border-slate-200 rounded-2xl p-4 mb-6">
+          <div class="flex items-center gap-3">
+            <label for="cjStudent" class="text-sm font-bold text-[#075e54]">Qui es-tu ? (Selecciona el teu nom) :</label>
+            <select id="cjStudent" onchange="loadCJData()" class="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-extrabold text-[#075e54] focus:outline-none focus:border-[#128c7e]">
+              <option value="Coumba">👩🏾 Coumba</option>
+              <option value="Joel">🧑🏻 Joel</option>
+            </select>
+          </div>
+          <div class="text-xs font-semibold text-[#075e54] bg-[#dcf8c6] px-3 py-1.5 rounded-full">
+            Fitxa activa : <span id="cj-active-badge" class="font-extrabold uppercase">Coumba</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Exercici 1: Vrai ou Faux -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#075e54] mb-1">1. Vrai ou Faux ? Coche la bonne réponse et justifie avec une phrase du texte.</h3>
+
+            <div class="space-y-4 mt-4">
+              <!-- Ítem 1 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <p class="font-semibold text-slate-800 text-sm sm:text-base mb-2.5">• Coumba a déjà beaucoup de plans pour le week-end.</p>
+                <div class="flex flex-wrap items-center gap-3 mb-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf1" value="Vrai" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Vrai</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf1" value="Faux" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Faux</span>
+                  </label>
+                </div>
+                <input type="text" id="just1" oninput="saveCJData()" placeholder="Justification (phrase du texte)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+
+              <!-- Ítem 2 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <p class="font-semibold text-slate-800 text-sm sm:text-base mb-2.5">• Joel est très fatigué à cause d'un examen.</p>
+                <div class="flex flex-wrap items-center gap-3 mb-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf2" value="Vrai" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Vrai</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf2" value="Faux" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Faux</span>
+                  </label>
+                </div>
+                <input type="text" id="just2" oninput="saveCJData()" placeholder="Justification (phrase du texte)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+
+              <!-- Ítem 3 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <p class="font-semibold text-slate-800 text-sm sm:text-base mb-2.5">• Les trois amis vont sortir vendredi soir.</p>
+                <div class="flex flex-wrap items-center gap-3 mb-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf3" value="Vrai" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Vrai</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf3" value="Faux" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Faux</span>
+                  </label>
+                </div>
+                <input type="text" id="just3" oninput="saveCJData()" placeholder="Justification (phrase du texte)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+
+              <!-- Ítem 4 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <p class="font-semibold text-slate-800 text-sm sm:text-base mb-2.5">• Ils vont manger un burger et regarder un film d'action.</p>
+                <div class="flex flex-wrap items-center gap-3 mb-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf4" value="Vrai" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Vrai</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="vf4" value="Faux" onchange="saveCJData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Faux</span>
+                  </label>
+                </div>
+                <input type="text" id="just4" oninput="saveCJData()" placeholder="Justification (phrase du texte)..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercici 2: Traduccions -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#075e54] mb-4">2. Traduis ces expressions des ados en français (cherche dans le dialogue) :</h3>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <label for="tr1" class="block text-sm font-semibold text-slate-800 mb-2">• Em ve de gust fer alguna cosa :</label>
+                <input type="text" id="tr1" oninput="saveCJData()" placeholder="Écris en français..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <label for="tr2" class="block text-sm font-semibold text-slate-800 mb-2">• A quina hora quedem? :</label>
+                <input type="text" id="tr2" oninput="saveCJData()" placeholder="Écris en français..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <label for="tr3" class="block text-sm font-semibold text-slate-800 mb-2">• Em sembla genial (és brutal) :</label>
+                <input type="text" id="tr3" oninput="saveCJData()" placeholder="Écris en français..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4">
+                <label for="tr4" class="block text-sm font-semibold text-slate-800 mb-2">• M'encanta aquest actor :</label>
+                <input type="text" id="tr4" oninput="saveCJData()" placeholder="Écris en français..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#128c7e] focus:ring-2 focus:ring-[#25d366]/30">
+              </div>
+            </div>
+          </div>
+
+          <!-- Botons d'exportació / entrega -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="downloadCJResults()" class="bg-[#075e54] hover:bg-[#128c7e] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors">
+              ⬇️ Descarrega la meva fitxa (.txt) per al Classroom
+            </button>
+            <button type="button" onclick="copyCJResults()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
+              📋 Copia les respostes al porta-retalls
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PESTANYA 3B: FITXA ALBERT (BLOC 3)                                    -->
+      <!-- ===================================================================== -->
+      <section id="tab-3b" class="tab-panel hidden p-4 sm:p-8">
+        <div class="bg-[#dcf8c6]/60 border-l-4 border-[#075e54] rounded-xl p-4 mb-6">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#075e54]">
+            📝 Activités de compréhension — Albert
+          </h2>
+          <p class="text-sm text-slate-700 mt-1">
+            👤 <strong>Treball individual (Albert) :</strong> Completa els exercicis i descarrega o copia les teves respostes per penjar-les al Google Classroom.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- Exercici 1: Qui dit quoi ? -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#075e54] mb-4">1. Qui dit quoi ? Coche la bonne case.</h3>
+
+            <div class="space-y-4">
+              <!-- Frase 1 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-semibold text-slate-800 text-sm sm:text-base">• « J'ai rien de prévu. » ➡️</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb1" value="Coumba" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Coumba</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb1" value="Joel" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Joel</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb1" value="Albert" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Albert</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Frase 2 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-semibold text-slate-800 text-sm sm:text-base">• « Je suis crevé après le contrôle de maths. » ➡️</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb2" value="Coumba" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Coumba</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb2" value="Joel" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Joel</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb2" value="Albert" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Albert</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Frase 3 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-semibold text-slate-800 text-sm sm:text-base">• « Je suis libre demain. On va au centre-ville ? » ➡️</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb3" value="Coumba" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Coumba</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb3" value="Joel" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Joel</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb3" value="Albert" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Albert</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Frase 4 -->
+              <div class="bg-slate-50/80 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <span class="font-semibold text-slate-800 text-sm sm:text-base">• « Je kiffe cet acteur. » ➡️</span>
+                <div class="flex flex-wrap gap-2.5">
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb4" value="Coumba" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Coumba</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb4" value="Joel" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Joel</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2 cursor-pointer bg-white px-3.5 py-2 rounded-lg border border-slate-200 hover:border-[#128c7e]">
+                    <input type="radio" name="alb4" value="Albert" onchange="saveAlbertData()" class="w-4 h-4 accent-[#075e54]">
+                    <span class="text-sm font-semibold">Albert</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exercici 2: Fiche du rendez-vous -->
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-2xs">
+            <h3 class="text-base sm:text-lg font-extrabold text-[#075e54] mb-4">2. Complète la fiche du rendez-vous (Llegeix el final del xat per completar) :</h3>
+
+            <div class="bg-amber-50/60 border border-amber-200 rounded-2xl p-5 space-y-4 text-sm sm:text-base">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-[#075e54]">• Jour :</span>
+                <span>Demain (</span>
+                <input type="text" id="f_jour" oninput="saveAlbertData()" placeholder="jour..." class="w-36 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold focus:outline-none focus:border-[#128c7e]">
+                <span>)</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-[#075e54]">• Activités :</span>
+                <span>Se balader, manger un</span>
+                <input type="text" id="f_act1" oninput="saveAlbertData()" placeholder="..." class="w-32 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold focus:outline-none focus:border-[#128c7e]">
+                <span>et aller au</span>
+                <input type="text" id="f_act2" oninput="saveAlbertData()" placeholder="..." class="w-32 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold focus:outline-none focus:border-[#128c7e]">
+                <span>.</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-[#075e54]">• Heure du rendez-vous :</span>
+                <input type="text" id="f_heure" oninput="saveAlbertData()" placeholder="14" class="w-20 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-center focus:outline-none focus:border-[#128c7e]">
+                <span>h</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-[#075e54]">• Lieu du rendez-vous :</span>
+                <span>Devant la</span>
+                <input type="text" id="f_lieu" oninput="saveAlbertData()" placeholder="..." class="w-40 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold focus:outline-none focus:border-[#128c7e]">
+                <span>.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botons d'exportació / entrega -->
+          <div class="flex flex-wrap gap-3 pt-2">
+            <button type="button" onclick="downloadAlbertResults()" class="bg-[#075e54] hover:bg-[#128c7e] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors">
+              ⬇️ Descarrega la meva fitxa (.txt) per al Classroom
+            </button>
+            <button type="button" onclick="copyAlbertResults()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
+              📋 Copia les respostes al porta-retalls
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- PESTANYA 4: MISSIÓ FINAL (BLOC 4)                                     -->
+      <!-- ===================================================================== -->
+      <section id="tab-4" class="tab-panel hidden p-4 sm:p-8">
+        <div class="bg-[#dcf8c6]/60 border-l-4 border-[#075e54] rounded-xl p-4 sm:p-5 mb-6">
+          <h2 class="text-base sm:text-lg font-extrabold text-[#075e54] mb-1">
+            🔥 Mission Finale : On organise notre dimanche ! 📱
+          </h2>
+          <p class="text-sm text-slate-700 leading-relaxed mb-3">
+            <strong>Consigne :</strong> Imaginez que vous êtes dimanche matin sur votre groupe WhatsApp. Vous voulez faire une activité ensemble cet après-midi (<em>aller à la piscine, jouer aux jeux vidéo, faire du sport, aller au parc...</em>).
+            Écrivez votre conversation ici en direct. <strong>Chacun doit écrire au moins 2 messages</strong> en respectant son rôle :
+          </p>
+          <p class="text-xs sm:text-sm font-semibold text-[#075e54] bg-white/80 px-3.5 py-2 rounded-lg border border-[#128c7e]/20">
+            📤 <strong>Entrega individual al Classroom :</strong> En acabar el xat, cada alumne ha de descarregar (.txt) o copiar la conversa i penjar-la a la seva tasca individual del Classroom.
+          </p>
+
+          <!-- Targetes de Rol -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4">
+            <div class="bg-white rounded-xl p-3.5 border-t-4 border-rose-500 shadow-2xs">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-extrabold text-sm text-rose-600">👩🏾 Coumba</span>
+                <span id="count-Coumba" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0/2 messages</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Tu lances la conversation et tu proposes une activité avec enthousiasme (utilise <strong class="text-[#075e54]">ça me dit bien</strong>, <strong class="text-[#075e54]">grave</strong> ou <strong class="text-[#075e54]">ouf</strong>).
+              </p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border-t-4 border-blue-600 shadow-2xs">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-extrabold text-sm text-blue-700">🧑🏻 Joel</span>
+                <span id="count-Joel" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0/2 messages</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Tu acceptes ou tu proposes une autre idée (utilise <strong class="text-[#075e54]">kiffer</strong>, <strong class="text-[#075e54]">un truc</strong> ou <strong class="text-[#075e54]">carrément</strong>).
+              </p>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border-t-4 border-amber-500 shadow-2xs">
+              <div class="flex items-center justify-between mb-1">
+                <span class="font-extrabold text-sm text-amber-600">🧑🏽 Albert</span>
+                <span id="count-Albert" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">0/2 messages</span>
+              </div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Tu dis si tu es libre et tu proposes l'heure et le lieu du rendez-vous (<em>ex: Moi aussi ! Je suis libre. On se retrouve à...</em>).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Finestra de Xat Interactiva -->
+        <div class="rounded-2xl overflow-hidden border-2 border-[#075e54] shadow-lg">
+          <div class="bg-[#075e54] text-white px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <span class="text-xl">💬</span>
+              <div>
+                <h3 class="font-bold text-sm sm:text-base">Groupe WhatsApp : « La Team 🔥 »</h3>
+                <p class="text-[11px] text-[#b7ded9]">Dimanche matin • En direct</p>
+              </div>
+            </div>
+            <span class="text-xs font-bold bg-[#128c7e] px-3 py-1 rounded-full">Objectif : 2+ messages / personne</span>
+          </div>
+
+          <!-- Llista de missatges -->
+          <div id="sharedMessages" class="wa-chat-wallpaper p-4 sm:p-6 min-h-[260px] max-h-[400px] overflow-y-auto space-y-3">
+            <div class="bg-white/90 border border-slate-200 rounded-xl p-4 text-center text-xs sm:text-sm text-slate-500 max-w-md mx-auto my-8">
+              Aucun message pour l'instant. <strong>Coumba</strong> lance la discussion ! 👇
+            </div>
+          </div>
+
+          <!-- Xips d'inserció ràpida d'argot juvenil -->
+          <div class="bg-slate-50 px-3 sm:px-4 py-2.5 border-t border-slate-200 flex items-center gap-1.5 overflow-x-auto">
+            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider shrink-0 mr-1">Argot :</span>
+            <button type="button" onclick="insertWord('ça me dit bien')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ ça me dit bien</button>
+            <button type="button" onclick="insertWord('grave !')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ grave !</button>
+            <button type="button" onclick="insertWord('c\'est ouf !')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ c'est ouf !</button>
+            <button type="button" onclick="insertWord('je kiffe')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ je kiffe</button>
+            <button type="button" onclick="insertWord('un truc')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ un truc</button>
+            <button type="button" onclick="insertWord('carrément !')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ carrément !</button>
+            <button type="button" onclick="insertWord('Je suis libre !')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ Je suis libre !</button>
+            <button type="button" onclick="insertWord('On se retrouve à ')" class="shrink-0 bg-white hover:bg-[#dcf8c6] text-[#075e54] border border-slate-300 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors">+ On se retrouve à...</button>
+            <button type="button" onclick="insertWord('🔥')" class="shrink-0 bg-white hover:bg-[#dcf8c6] border border-slate-300 rounded-full px-2.5 py-1 text-xs">🔥</button>
+            <button type="button" onclick="insertWord('👍')" class="shrink-0 bg-white hover:bg-[#dcf8c6] border border-slate-300 rounded-full px-2.5 py-1 text-xs">👍</button>
+          </div>
+
+          <!-- Barra d'enviament -->
+          <div class="bg-[#f0f2f5] p-3 sm:p-4 border-t border-slate-300 flex flex-col sm:flex-row gap-2.5">
+            <select id="chatSender" aria-label="Qui escriu?" class="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-extrabold text-slate-800 focus:outline-none focus:border-[#075e54]">
+              <option value="Coumba">👩🏾 Coumba</option>
+              <option value="Joel">🧑🏻 Joel</option>
+              <option value="Albert">🧑🏽 Albert</option>
+            </select>
+
+            <div class="flex-1 flex gap-2">
+              <input type="text" id="chatInput" maxlength="300" placeholder="Écris ton message en français..." onkeypress="if(event.key==='Enter') sendChatMessage()" class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm focus:outline-none focus:border-[#075e54] focus:ring-2 focus:ring-[#25d366]/40">
+              <button type="button" onclick="sendChatMessage()" class="bg-[#25d366] hover:bg-[#1ebe5d] text-[#075e54] font-extrabold px-5 py-2.5 rounded-xl text-sm shadow-2xs transition-transform active:scale-95 flex items-center gap-1.5 shrink-0">
+                <span>Envoyer</span>
+                <span>➤</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botons d'exportació i reinici del xat -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mt-5 pt-4 border-t border-slate-200">
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="downloadChatResults()" class="bg-[#075e54] hover:bg-[#128c7e] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm transition-colors">
+              ⬇️ Descarrega el xat (.txt) per penjar al Classroom
+            </button>
+            <button type="button" onclick="copyChatToClipboard()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-colors">
+              📋 Copia la conversa per al Classroom
+            </button>
+          </div>
+          <button type="button" id="btnResetChat" onclick="resetChatConfirm()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-colors">
+            🗑️ Reinicia el xat
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Toast de notificació no intrusiva -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. NAVEGACIÓ PER PESTANYES
+    // -------------------------------------------------------------------------
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    function goToTab(targetId) {
+      tabBtns.forEach(btn => {
+        if (btn.getAttribute('data-tab') === targetId) {
+          btn.classList.add('active', 'border-[#25d366]', 'bg-[#075e54]/40', 'text-white');
+          btn.classList.remove('border-transparent', 'text-white/85');
+        } else {
+          btn.classList.remove('active', 'border-[#25d366]', 'bg-[#075e54]/40', 'text-white');
+          btn.classList.add('border-transparent', 'text-white/85');
+        }
+      });
+
+      tabPanels.forEach(panel => {
+        if (panel.id === targetId) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => goToTab(btn.getAttribute('data-tab')));
+    });
+
+    // -------------------------------------------------------------------------
+    // 2. NOTIFICACIONS TOAST, INDICADOR AUTODESAT I PORTA-RETALLS
+    // -------------------------------------------------------------------------
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('opacity-0');
+      t.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.classList.remove('opacity-100');
+        t.classList.add('opacity-0');
+      }, 3000);
+    }
+
+    let saveTimer = null;
+    function showSavedIndicator() {
+      const badge = document.getElementById('saveStatus');
+      badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-300 inline-block"></span><span>Desant...</span>';
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(() => {
+        badge.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-[#25d366] inline-block"></span><span>Desat automàticament ✓</span>';
+      }, 500);
+    }
+
+    function copyTextSafe(text, successMsg) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (err) {
+        showToast('No s\'ha pogut copiar automàticament.');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function triggerDownload(filename, text) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('⬇️ Fitxer descarregat! Ja el pots penjar al Classroom.');
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. BLOC 2: FITXA INDIVIDUAL COUMBA & JOEL (LOCALSTORAGE SEPARAT)
+    // -------------------------------------------------------------------------
+    function getCJData() {
+      const student = document.getElementById('cjStudent').value;
+      return {
+        student,
+        vf1: document.querySelector('input[name="vf1"]:checked')?.value || 'Sense respondre',
+        just1: document.getElementById('just1').value,
+        vf2: document.querySelector('input[name="vf2"]:checked')?.value || 'Sense respondre',
+        just2: document.getElementById('just2').value,
+        vf3: document.querySelector('input[name="vf3"]:checked')?.value || 'Sense respondre',
+        just3: document.getElementById('just3').value,
+        vf4: document.querySelector('input[name="vf4"]:checked')?.value || 'Sense respondre',
+        just4: document.getElementById('just4').value,
+        tr1: document.getElementById('tr1').value,
+        tr2: document.getElementById('tr2').value,
+        tr3: document.getElementById('tr3').value,
+        tr4: document.getElementById('tr4').value
+      };
+    }
+
+    function saveCJData() {
+      const data = getCJData();
+      try {
+        localStorage.setItem('sa_whatsapp_cj_' + data.student, JSON.stringify(data));
+        showSavedIndicator();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function loadCJData() {
+      const student = document.getElementById('cjStudent').value;
+      document.getElementById('cj-active-badge').textContent = student;
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem('sa_whatsapp_cj_' + student) || '{}');
+      } catch (e) {
+        saved = {};
+      }
+      ['vf1', 'vf2', 'vf3', 'vf4'].forEach(name => {
+        document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+          r.checked = (r.value === saved[name]);
+        });
+      });
+      ['just1', 'just2', 'just3', 'just4', 'tr1', 'tr2', 'tr3', 'tr4'].forEach(id => {
+        document.getElementById(id).value = saved[id] || '';
+      });
+    }
+
+    function formatCJText() {
+      const d = getCJData();
+      return `MISSION : ON SORT CE WEEK-END ? — FITXA INDIVIDUAL\n` +
+             `Alumne/a : ${d.student}\n` +
+             `====================================================\n\n` +
+             `1. VRAI OU FAUX ?\n` +
+             `- Coumba a déjà beaucoup de plans : [${d.vf1}] — Justification : ${d.just1}\n` +
+             `- Joel est très fatigué à cause d'un examen : [${d.vf2}] — Justification : ${d.just2}\n` +
+             `- Les trois amis vont sortir vendredi soir : [${d.vf3}] — Justification : ${d.just3}\n` +
+             `- Ils vont manger un burger et regarder un film d'action : [${d.vf4}] — Justification : ${d.just4}\n\n` +
+             `2. TRADUCTIONS :\n` +
+             `- Em ve de gust fer alguna cosa : ${d.tr1}\n` +
+             `- A quina hora quedem? : ${d.tr2}\n` +
+             `- Em sembla genial (és brutal) : ${d.tr3}\n` +
+             `- M'encanta aquest actor : ${d.tr4}\n`;
+    }
+
+    function downloadCJResults() {
+      const d = getCJData();
+      triggerDownload(`Activites_WhatsApp_${d.student}.txt`, formatCJText());
+    }
+
+    function copyCJResults() {
+      copyTextSafe(formatCJText(), '📋 Respostes copiades! Enganxa-les al Google Classroom.');
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. BLOC 3: FITXA INDIVIDUAL ALBERT (LOCALSTORAGE)
+    // -------------------------------------------------------------------------
+    function getAlbertData() {
+      return {
+        alb1: document.querySelector('input[name="alb1"]:checked')?.value || 'Sense respondre',
+        alb2: document.querySelector('input[name="alb2"]:checked')?.value || 'Sense respondre',
+        alb3: document.querySelector('input[name="alb3"]:checked')?.value || 'Sense respondre',
+        alb4: document.querySelector('input[name="alb4"]:checked')?.value || 'Sense respondre',
+        f_jour: document.getElementById('f_jour').value,
+        f_act1: document.getElementById('f_act1').value,
+        f_act2: document.getElementById('f_act2').value,
+        f_heure: document.getElementById('f_heure').value,
+        f_lieu: document.getElementById('f_lieu').value
+      };
+    }
+
+    function saveAlbertData() {
+      try {
+        localStorage.setItem('sa_whatsapp_albert', JSON.stringify(getAlbertData()));
+        showSavedIndicator();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function loadAlbertData() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem('sa_whatsapp_albert') || '{}');
+      } catch (e) {
+        saved = {};
+      }
+      ['alb1', 'alb2', 'alb3', 'alb4'].forEach(name => {
+        document.querySelectorAll(`input[name="${name}"]`).forEach(r => {
+          r.checked = (r.value === saved[name]);
+        });
+      });
+      ['f_jour', 'f_act1', 'f_act2', 'f_heure', 'f_lieu'].forEach(id => {
+        document.getElementById(id).value = saved[id] || '';
+      });
+    }
+
+    function formatAlbertText() {
+      const d = getAlbertData();
+      return `MISSION : ON SORT CE WEEK-END ? — FITXA INDIVIDUAL\n` +
+             `Alumne : Albert\n` +
+             `====================================================\n\n` +
+             `1. QUI DIT QUOI ?\n` +
+             `- « J'ai rien de prévu. » -> ${d.alb1}\n` +
+             `- « Je suis crevé après le contrôle de maths. » -> ${d.alb2}\n` +
+             `- « Je suis libre demain. On va au centre-ville ? » -> ${d.alb3}\n` +
+             `- « Je kiffe cet acteur. » -> ${d.alb4}\n\n` +
+             `2. FICHE DU RENDEZ-VOUS :\n` +
+             `- Jour : Demain (${d.f_jour})\n` +
+             `- Activités : Se balader, manger un ${d.f_act1} et aller au ${d.f_act2}.\n` +
+             `- Heure du rendez-vous : ${d.f_heure} h\n` +
+             `- Lieu du rendez-vous : Devant la ${d.f_lieu}.\n`;
+    }
+
+    function downloadAlbertResults() {
+      triggerDownload('Activites_WhatsApp_Albert.txt', formatAlbertText());
+    }
+
+    function copyAlbertResults() {
+      copyTextSafe(formatAlbertText(), '📋 Respostes copiades! Enganxa-les al Google Classroom.');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. BLOC 4: XAT INTERACTIU DE LA MISSIÓ FINAL
+    // -------------------------------------------------------------------------
+    let chatMessages = [];
+    try {
+      chatMessages = JSON.parse(localStorage.getItem('sa_whatsapp_chat') || '[]');
+    } catch (e) {
+      chatMessages = [];
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>'"]/g, tag => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+      }[tag]));
+    }
+
+    function renderSharedChat() {
+      const container = document.getElementById('sharedMessages');
+      const counts = { Coumba: 0, Joel: 0, Albert: 0 };
+
+      if (chatMessages.length === 0) {
+        container.innerHTML = '<div class="bg-white/90 border border-slate-200 rounded-xl p-4 text-center text-xs sm:text-sm text-slate-500 max-w-md mx-auto my-8">Aucun message pour l\'instant. <strong>Coumba</strong> lance la discussion ! 👇</div>';
+      } else {
+        container.innerHTML = chatMessages.map((m, idx) => {
+          if (counts[m.sender] !== undefined) counts[m.sender]++;
+
+          let styleClasses = 'bg-white rounded-tl-none border-l-4 border-rose-500';
+          let nameColor = 'text-rose-600';
+
+          if (m.sender === 'Joel') {
+            styleClasses = 'bg-[#dcf8c6] rounded-tr-none ml-auto border-r-4 border-blue-600';
+            nameColor = 'text-blue-700';
+          } else if (m.sender === 'Albert') {
+            styleClasses = 'bg-white rounded-tl-none border-l-4 border-amber-500';
+            nameColor = 'text-amber-600';
+          }
+
+          return `
+            <div class="msg-animate rounded-2xl p-3.5 shadow-2xs max-w-[88%] ${styleClasses}">
+              <div class="flex justify-between items-center gap-3 mb-1">
+                <span class="text-xs font-extrabold ${nameColor}">${escapeHTML(m.sender)}</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-[11px] text-slate-400 font-medium">${escapeHTML(m.time)}</span>
+                  <button type="button" onclick="deleteMessage(${idx})" title="Supprimer" class="text-xs text-slate-400 hover:text-red-600 font-bold px-1 rounded">✕</button>
+                </div>
+              </div>
+              <p class="text-sm sm:text-[15px] text-slate-800 leading-relaxed break-words">${escapeHTML(m.text)}</p>
+            </div>
+          `;
+        }).join('');
+        container.scrollTop = container.scrollHeight;
+      }
+
+      ['Coumba', 'Joel', 'Albert'].forEach(person => {
+        const pill = document.getElementById('count-' + person);
+        const c = counts[person];
+        pill.textContent = `${c}/2 messages`;
+        if (c >= 2) {
+          pill.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-[#dcf8c6] text-[#075e54]';
+        } else {
+          pill.className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600';
+        }
+      });
+    }
+
+    function sendChatMessage() {
+      const sender = document.getElementById('chatSender').value;
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const now = new Date();
+      const time = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+
+      chatMessages.push({ sender, text, time });
+      try {
+        localStorage.setItem('sa_whatsapp_chat', JSON.stringify(chatMessages));
+      } catch (e) {
+        console.error(e);
+      }
+      input.value = '';
+      renderSharedChat();
+      showSavedIndicator();
+    }
+
+    function deleteMessage(index) {
+      chatMessages.splice(index, 1);
+      try {
+        localStorage.setItem('sa_whatsapp_chat', JSON.stringify(chatMessages));
+      } catch (e) {
+        console.error(e);
+      }
+      renderSharedChat();
+      showSavedIndicator();
+    }
+
+    function insertWord(word) {
+      const input = document.getElementById('chatInput');
+      const needsSpace = input.value.length > 0 && !input.value.endsWith(' ');
+      input.value = input.value + (needsSpace ? ' ' : '') + word;
+      input.focus();
+    }
+
+    function formatChatText() {
+      if (chatMessages.length === 0) return 'Cap missatge escrit encara.';
+      return "MISSION FINALE : ON ORGANISE NOTRE DIMANCHE ! 📱\n" +
+             "Groupe WhatsApp : « La Team 🔥 »\n" +
+             "====================================================\n\n" +
+             chatMessages.map(m => `${m.sender} (${m.time}) : ${m.text}`).join('\n');
+    }
+
+    function downloadChatResults() {
+      if (chatMessages.length === 0) {
+        showToast('Escriu primer els missatges al xat!');
+        return;
+      }
+      triggerDownload('Mission_Finale_WhatsApp.txt', formatChatText());
+    }
+
+    function copyChatToClipboard() {
+      if (chatMessages.length === 0) {
+        showToast('Escriu primer els missatges al xat!');
+        return;
+      }
+      copyTextSafe(formatChatText(), '📋 Conversa copiada! Penja-la al teu Google Classroom.');
+    }
+
+    // Confirmació no bloquejant en dos clics per reiniciar el xat
+    let clearPending = false;
+    let clearResetTimer = null;
+    function resetChatConfirm() {
+      const btn = document.getElementById('btnResetChat');
+      if (chatMessages.length === 0) {
+        showToast('El xat ja està buit.');
+        return;
+      }
+      if (!clearPending) {
+        clearPending = true;
+        btn.textContent = '⚠️ Clica un altre cop per confirmar';
+        btn.classList.add('bg-red-600', 'text-white');
+        btn.classList.remove('bg-red-50', 'text-red-700');
+        showToast('Torna a clicar « Reinicia el xat » per confirmar.');
+        clearResetTimer = setTimeout(() => {
+          clearPending = false;
+          btn.textContent = '🗑️ Reinicia el xat';
+          btn.classList.remove('bg-red-600', 'text-white');
+          btn.classList.add('bg-red-50', 'text-red-700');
+        }, 3500);
+      } else {
+        clearTimeout(clearResetTimer);
+        chatMessages = [];
+        try {
+          localStorage.setItem('sa_whatsapp_chat', JSON.stringify(chatMessages));
+        } catch (e) {
+          console.error(e);
+        }
+        renderSharedChat();
+        clearPending = false;
+        btn.textContent = '🗑️ Reinicia el xat';
+        btn.classList.remove('bg-red-600', 'text-white');
+        btn.classList.add('bg-red-50', 'text-red-700');
+        showToast('✓ Xat reiniciat correctament.');
+      }
+    }
+
+    // Inicialització al carregar la pàgina
+    window.addEventListener('DOMContentLoaded', () => {
+      loadCJData();
+      loadAlbertData();
+      renderSharedChat();
+    });
+  </script>
+</body>
+</html>
